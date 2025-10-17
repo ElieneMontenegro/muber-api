@@ -1,5 +1,6 @@
 import { CreateDriver, UpdateDriver } from "../types/driverTypes";
 import { DriverRepository } from "../repository/driverRepository";
+import bcrypt from "bcrypt";
 
 const driverRepository = new DriverRepository();
 
@@ -8,7 +9,23 @@ export class DriverService {
     const isValid = /^[\w+.]+@\w+\.\w{2,}(?:\.\w{2})?$/.test(driver.email);
     if (!isValid) return "Email não é válido";
 
-    return driverRepository.createDriver(driver);
+    //verificar se email já existe, se existe tem que retornar erro
+
+    try {
+      const hashedPassword = await bcrypt.hash(driver.password, 10);
+
+      const newDriver = {
+        name: driver.name,
+        email: driver.email,
+        password: hashedPassword,
+        license: driver.license,
+        rating: driver.rating,
+      };
+
+      return driverRepository.createDriver(newDriver);
+    } catch (error: any) {
+      throw new Error(error);
+    }
   }
 
   async getDriver(id: string) {

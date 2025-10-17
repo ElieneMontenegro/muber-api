@@ -8,13 +8,17 @@ export class DriverController {
   async createDriver(req: Request, res: Response) {
     const driver: CreateDriver = req.body;
 
-    const result = await driverService.createDriver(driver);
+    try {
+      const result = await driverService.createDriver(driver);
 
-    res.json(result);
+      res.json(result);
+    } catch (error) {
+      res.json(error);
+    }
   }
 
   async getDriver(req: Request, res: Response) {
-    const { id } = req.params;
+    const { id } = req.user;
 
     const result = await driverService.getDriver(id);
 

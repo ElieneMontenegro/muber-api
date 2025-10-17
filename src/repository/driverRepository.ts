@@ -1,11 +1,20 @@
 import { PrismaClient } from "@prisma/client";
-import { CreateDriver, UpdateDriver } from "../types/driverTypes";
+import { CreateDriver, Driver, UpdateDriver } from "../types/driverTypes";
 
 const prisma = new PrismaClient();
 
 export class DriverRepository {
-  async createDriver(driver: CreateDriver) {
-    return prisma.driver.create({ data: driver });
+  async createDriver(driver: CreateDriver): Promise<Driver> {
+    const user = await prisma.driver.create({ data: driver });
+
+    return {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      license: user.license,
+      rating: user.rating,
+      createdAt: user.createdAt,
+    };
   }
 
   async getDriver(id: string) {

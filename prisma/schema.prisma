@@ -17,6 +17,7 @@ model Driver {
    id         String   @id @default(uuid())
   name       String
   email      String   @unique
+  password   String   
   license    String
   rating     Int?    
   createdAt  DateTime @default(now())
