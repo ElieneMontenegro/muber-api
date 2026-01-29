@@ -10,6 +10,11 @@ export class DriverService {
     if (!isValid) return "Email não é válido";
 
     //verificar se email já existe, se existe tem que retornar erro
+    // driver.email => quero ver se já tem no banco
+    const userExists = await driverRepository.getDriverByEmail(driver.email);
+    if (userExists) {
+      return "Email não é válido";
+    }
 
     try {
       const hashedPassword = await bcrypt.hash(driver.password, 10);

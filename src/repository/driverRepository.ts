@@ -21,6 +21,10 @@ export class DriverRepository {
     return prisma.driver.findUnique({ where: { id } });
   }
 
+  async getDriverByEmail(email: string) {
+    return prisma.driver.findUnique({ where: { email } });
+  }
+
   async updateDriver(id: string, driver: UpdateDriver) {
     return prisma.driver.update({
       data: driver,
